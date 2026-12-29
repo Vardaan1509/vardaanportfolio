@@ -17,7 +17,6 @@ const Navigation = () => {
   const navItems = [
     { name: "Experience", id: "experience" },
     { name: "Projects", id: "projects" },
-    { name: "Skills", id: "skills" },
     { name: "Contact", id: "contact" },
   ];
 
