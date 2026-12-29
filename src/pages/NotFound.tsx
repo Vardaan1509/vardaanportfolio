@@ -1,27 +1,27 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
+const NotFound = () => (
+  <main className="min-h-screen flex items-center justify-center bg-background px-6">
+    <div className="text-center space-y-4">
+      <p className="text-sm font-medium text-muted-foreground tracking-widest">404</p>
+      <h1 className="text-3xl lg:text-4xl font-bold text-foreground tracking-tight">This page doesn't exist.</h1>
+      <p className="text-muted-foreground">The link may be broken, or the page may have moved.</p>
+      <div className="flex justify-center gap-3 pt-2">
+        <Link
+          to="/"
+          className="px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+        >
+          Back to home
+        </Link>
+        <Link
+          to="/explore"
+          className="px-5 py-2.5 rounded-lg border border-border text-foreground text-sm font-medium hover:bg-accent transition-colors"
+        >
+          Play the game
+        </Link>
       </div>
     </div>
-  );
-};
+  </main>
+);
 
 export default NotFound;
