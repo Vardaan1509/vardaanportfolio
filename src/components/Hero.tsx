@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { ChevronDown, Download, ArrowRight, Gamepad2, Sparkles } from "lucide-react";
+import { Download, ArrowRight, Gamepad2 } from "lucide-react";
 import Navigation from "./Navigation";
 import { Link } from "react-router-dom";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import { useEffect, useState, useRef } from "react";
+import { useState, useRef } from "react";
+import WaveField from "./WaveField";
+import GlowText from "./GlowText";
 
 const vardaanHero = "/lovable-uploads/56e098bc-8089-4283-a76a-66802b121efe.png";
 
@@ -11,20 +13,8 @@ const Hero = () => {
   const [heroRef, isHeroVisible] = useScrollAnimation();
   const [contentRef, isContentVisible] = useScrollAnimation({ threshold: 0.2 });
   const [imageRef, isImageVisible] = useScrollAnimation({ threshold: 0.3 });
-  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
   const photoWrapperRef = useRef<HTMLDivElement>(null);
   const [photoTilt, setPhotoTilt] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({
-        x: (e.clientX / window.innerWidth) * 100,
-        y: (e.clientY / window.innerHeight) * 100,
-      });
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
 
   const handlePhotoMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = photoWrapperRef.current?.getBoundingClientRect();
@@ -48,32 +38,7 @@ const Hero = () => {
     >
       <Navigation />
 
-      {/* Aurora — animated gradient blobs (behind everything) */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div
-          className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full opacity-40 blur-3xl animate-aurora-1"
-          style={{ background: "radial-gradient(circle, hsl(var(--primary) / 0.5), transparent 65%)" }}
-        />
-        <div
-          className="absolute top-1/3 -right-32 w-[600px] h-[600px] rounded-full opacity-30 blur-3xl animate-aurora-2"
-          style={{ background: "radial-gradient(circle, #a855f7 0%, transparent 65%)" }}
-        />
-        <div
-          className="absolute bottom-0 left-1/4 w-[480px] h-[480px] rounded-full opacity-25 blur-3xl animate-aurora-3"
-          style={{ background: "radial-gradient(circle, #06b6d4 0%, transparent 65%)" }}
-        />
-      </div>
-
-      {/* Cursor-following spotlight */}
-      <div
-        className="absolute inset-0 opacity-40 transition-all duration-700 ease-out pointer-events-none"
-        style={{
-          background: `radial-gradient(600px circle at ${mousePos.x}% ${mousePos.y}%, hsl(var(--primary) / 0.12), transparent 60%)`,
-        }}
-      />
-
-      {/* Dot grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(0,0,0,.04)_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-[radial-gradient(circle,rgba(255,255,255,.03)_1px,transparent_1px)] pointer-events-none" />
+      <WaveField />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -85,23 +50,15 @@ const Hero = () => {
             }`}
           >
             <div className="space-y-5">
-              {/* Status pills */}
+              {/* Status pill */}
               <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-border rounded-full text-sm text-muted-foreground bg-background/60 backdrop-blur-sm">
-                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                  SWE Intern @ APi Group
-                </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-primary/40 rounded-full text-sm text-primary bg-primary/5 backdrop-blur-sm shadow-sm shadow-primary/10">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Looking for Winter 2027 internships
+                <div className="inline-flex items-center px-3 py-1.5 border border-primary/40 rounded-full text-sm text-primary bg-primary/5 backdrop-blur-sm shadow-sm shadow-primary/10">
+                  Looking for Summer and Fall 2027 internships
                 </div>
               </div>
 
-              {/* Name — with subtle gradient */}
-              <h1 className="text-4xl lg:text-6xl font-bold leading-tight tracking-tight">
-                <span className="bg-gradient-to-br from-foreground via-foreground to-foreground/70 bg-clip-text text-transparent">
-                  Vardaan Mehandiratta
-                </span>
+              <h1 className="text-4xl lg:text-6xl font-bold leading-tight tracking-tight text-foreground">
+                <GlowText text="Vardaan Mehandiratta" delay={250} stagger={55} />
               </h1>
 
               {/* Tagline */}
@@ -125,7 +82,7 @@ const Hero = () => {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <a
-                href="Vardaan_Resume.pdf"
+                href="/Vardaan_Resume.pdf"
                 download
                 className="inline-flex items-center justify-center px-5 py-2.5 border border-border rounded-lg text-foreground hover:bg-accent hover:border-primary/30 transition-all duration-200 text-sm font-medium hover:-translate-y-0.5"
               >
@@ -183,10 +140,6 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-        <ChevronDown className="w-5 h-5 text-muted-foreground/40 animate-bounce" />
-      </div>
     </section>
   );
 };

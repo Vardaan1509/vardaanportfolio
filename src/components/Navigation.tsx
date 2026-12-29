@@ -17,7 +17,6 @@ const Navigation = () => {
   const navItems = [
     { name: "Experience", id: "experience" },
     { name: "Projects", id: "projects" },
-    { name: "Skills", id: "skills" },
     { name: "Contact", id: "contact" },
   ];
 
@@ -52,7 +51,7 @@ const Navigation = () => {
           {/* Mobile nav */}
           <div className="md:hidden flex items-center gap-2">
             <ThemeToggle />
-            <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)}>
+            <Button variant="ghost" size="icon" aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
               {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
           </div>

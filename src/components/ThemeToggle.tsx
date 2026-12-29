@@ -13,7 +13,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <Button variant="ghost" size="icon" className="hover-lift">
+      <Button variant="ghost" size="icon" className="hover-lift" aria-label="Toggle theme">
         <Sun className="h-5 w-5" />
       </Button>
     );
@@ -23,6 +23,7 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
+      aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
       onClick={() => setTheme(theme === "light" ? "dark" : "light")}
       className="hover-lift hover:bg-accent/50 transition-all duration-300"
     >

@@ -1,4 +1,5 @@
 import { Mail, Github, Linkedin, Instagram, MessageCircle } from "lucide-react";
+import GlowText from "./GlowText";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 const links = [
@@ -57,7 +58,7 @@ const Contact = () => {
           }`}
         >
           <h2 className="text-3xl lg:text-4xl font-bold text-foreground tracking-tight mb-4">
-            Let's connect.
+            <GlowText text="Let's connect." />
           </h2>
           <p className="text-muted-foreground text-lg mb-10 max-w-md mx-auto">
             Always open to new opportunities, collaborations, or just talking about interesting problems.
