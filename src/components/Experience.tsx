@@ -1,57 +1,66 @@
 import { Badge } from "@/components/ui/badge";
-import { Briefcase, GraduationCap, MapPin, Calendar } from "lucide-react";
+import GlowText from "./GlowText";
+import { Briefcase, MapPin, Calendar } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
 interface ExperienceItem {
+  term: string; // co-op term shown on the timeline
   role: string;
   company: string;
   location: string;
   period: string;
-  type: "work" | "education";
   current?: boolean;
   bullets: string[];
   technologies?: string[];
 }
 
+// Newest first.
 const experiences: ExperienceItem[] = [
   {
+    term: "Winter 2027",
+    role: "Software Engineering Intern",
+    company: "Manulife / John Hancock",
+    location: "Waterloo, ON",
+    period: "Jan 2027 to Apr 2027",
+    current: true,
+    bullets: [],
+  },
+  {
+    term: "Fall 2026",
+    role: "Web Developer",
+    company: "University of Waterloo Computer Science Club",
+    location: "Waterloo, ON",
+    period: "Sep 2026 to Dec 2026",
+    bullets: [
+      "Built Codemon, a Waterloo themed game in React and HTML5 Canvas, for CSC's website.",
+      "Validated game rules with 26 automated checks and balanced difficulty with thousands of simulated players.",
+    ],
+    technologies: ["React", "TypeScript", "HTML5 Canvas"],
+  },
+  {
+    term: "Summer 2026",
     role: "Full Stack Developer",
     company: "APi Group (Habtech Division)",
     location: "Mississauga, ON",
-    period: "Apr 2026 – Present",
-    type: "work",
-    current: true,
+    period: "Apr 2026 to Aug 2026",
     bullets: [
-      "Built a field reporting platform tracking 1,000+ site assets. Cut manual coordination by 90%.",
-      "Architected a payroll system for 500+ employees. Replaced spreadsheet operations.",
-      "Built an AI documentation tool with Claude API. Cut docs effort by 75% per release.",
+      "Owned a payroll and timesheet system for 10,000+ employees in C#/.NET and SQL.",
+      "Cut manual dispatch coordination by 90% with a Next.js app and .NET APIs on AWS.",
+      "Modernized a 30 year old C++ security platform, with about $1M in projected savings.",
     ],
-    technologies: ["Next.js", "C#", ".NET", "AWS", "DynamoDB", "Azure", "Claude API"],
+    technologies: ["C#", ".NET", "SQL", "Next.js", "AWS", "DynamoDB"],
   },
   {
+    term: "Summer 2025",
     role: "Software Engineering Intern",
     company: "Bharat Denim",
-    location: "Remote",
-    period: "May 2025 – Aug 2025",
-    type: "work",
+    location: "Remote, Canada",
+    period: "May 2025 to Aug 2025",
     bullets: [
-      "Built backend features for an inventory system serving 10,000+ customers.",
-      "Refactored MySQL and PostgreSQL schemas. Cut daily processing time by 15%.",
-      "Drove Git workflows for a 5-person backend team.",
+      "Built inventory and order backend features for 10,000+ customers.",
+      "Cut daily processing time by 15% by optimizing MySQL and PostgreSQL schemas.",
     ],
-    technologies: ["Python", "MySQL", "PostgreSQL", "Git"],
-  },
-  {
-    role: "BASc, Computer Engineering",
-    company: "University of Waterloo",
-    location: "Waterloo, ON",
-    period: "2025 – 2030",
-    type: "education",
-    bullets: [
-      "President's Scholarship of Distinction.",
-      "David Johnston International Student Entrance Scholarship.",
-      "Coursework: Data Structures, Algorithms, Digital Systems.",
-    ],
+    technologies: ["MySQL", "PostgreSQL"],
   },
 ];
 
@@ -67,7 +76,7 @@ const Experience = () => {
         isSectionVisible ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/3 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-6 max-w-4xl relative">
         <div
@@ -77,10 +86,10 @@ const Experience = () => {
           }`}
         >
           <h2 className="text-3xl lg:text-4xl font-bold text-foreground tracking-tight">
-            Experience
+            <GlowText text="Experience" />
           </h2>
           <p className="mt-3 text-muted-foreground text-lg">
-            Where I've worked and what I've been building.
+            Where I've worked and what I've built.
           </p>
         </div>
 
@@ -89,7 +98,7 @@ const Experience = () => {
 
           <div className="space-y-10">
             {experiences.map((exp, index) => (
-              <TimelineCard key={index} experience={exp} index={index} />
+              <TimelineCard key={exp.term} experience={exp} index={index} />
             ))}
           </div>
         </div>
@@ -105,34 +114,38 @@ interface TimelineCardProps {
 
 const TimelineCard = ({ experience, index }: TimelineCardProps) => {
   const [ref, isVisible] = useScrollAnimation({ threshold: 0.3 });
-  const Icon = experience.type === "work" ? Briefcase : GraduationCap;
+  const { current } = experience;
 
   return (
     <div
       ref={ref}
-      className={`relative pl-12 transition-all duration-600 ${
+      className={`relative pl-12 transition-all duration-700 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
       }`}
       style={{ transitionDelay: `${index * 120}ms` }}
     >
-      <div className="absolute left-0 top-1 flex items-center justify-center">
+      <div className="absolute left-0 top-0 flex items-center justify-center">
         <div
           className={`w-10 h-10 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${
-            experience.current
-              ? "bg-primary/20 border-primary shadow-[0_0_12px_rgba(var(--primary-rgb),0.3)]"
+            current
+              ? "bg-primary/20 border-primary shadow-[0_0_12px_hsl(var(--primary)/0.3)]"
               : "bg-primary/10 border-primary/60"
           }`}
         >
-          <Icon className="w-4 h-4 text-primary" />
+          <Briefcase className="w-4 h-4 text-primary" />
         </div>
       </div>
 
+      <p className="text-sm font-semibold uppercase tracking-wider text-primary mb-3 leading-10">
+        {experience.term}
+      </p>
+
       <div className="group bg-card border border-border rounded-xl p-5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 hover:-translate-y-0.5">
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-lg font-semibold text-foreground">{experience.role}</h3>
-              {experience.current && (
+              {current && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-medium rounded-full">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
                   Current
@@ -153,14 +166,16 @@ const TimelineCard = ({ experience, index }: TimelineCardProps) => {
           </div>
         </div>
 
-        <ul className="space-y-1.5 mb-3">
-          {experience.bullets.map((bullet, i) => (
-            <li key={i} className="text-sm text-muted-foreground leading-relaxed flex gap-2">
-              <span className="text-primary/70 mt-1 shrink-0">▸</span>
-              <span>{bullet}</span>
-            </li>
-          ))}
-        </ul>
+        {experience.bullets.length > 0 && (
+          <ul className="space-y-1.5 mt-3 mb-3">
+            {experience.bullets.map((bullet, i) => (
+              <li key={i} className="text-sm text-muted-foreground leading-relaxed flex gap-2">
+                <span className="text-primary/70 mt-1 shrink-0">▸</span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {experience.technologies && (
           <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border/50">
